@@ -263,14 +263,26 @@ export class SBController {
     toggleButtonState(id: string, state: boolean): void {
         let ele: HTMLButtonElement = <HTMLButtonElement>document.getElementById(id);
         let mobileEle: HTMLButtonElement = <HTMLButtonElement>document.getElementById('mobile-' + id);
-        ele.disabled = state;
-        mobileEle.disabled = state;
+        if (ele) {
+            ele.disabled = state;
+        }
+        if (mobileEle) {
+            mobileEle.disabled = state;
+        }
         if (state) {
-            mobileEle.classList.add('e-disabled');
-            ele.classList.add('e-disabled');
+            if (mobileEle) {
+                mobileEle.classList.add('e-disabled');
+            }
+            if (ele) {
+                ele.classList.add('e-disabled');
+            }
         } else {
-            mobileEle.classList.remove('e-disabled');
-            ele.classList.remove('e-disabled');
+            if (mobileEle) {
+                mobileEle.classList.remove('e-disabled');
+            }
+            if (ele) {
+                ele.classList.remove('e-disabled');
+            }
         }
     }
 
@@ -412,10 +424,16 @@ export class SBController {
                 }
                 theme = themes.indexOf(theme) !== -1 ? theme : 'fluent2';
                 if(this.isDarkTheme) {
-                    document.getElementById(theme.split('-dark')[0]).classList.add('active-theme');
+                    const activeThemeElement: HTMLElement = document.getElementById(theme.split('-dark')[0]);
+                    if (activeThemeElement) {
+                        activeThemeElement.classList.add('active-theme');
+                    }
                 }
                 else{
-                    document.getElementById(theme).classList.add('active-theme'); 
+                    const activeThemeElement: HTMLElement = document.getElementById(theme);
+                    if (activeThemeElement) {
+                        activeThemeElement.classList.add('active-theme');
+                    }
                 }
                 loadTheme(theme);       
             }
@@ -516,6 +534,9 @@ export class SBController {
         let sample: string[] = href.match(sampleRegex);
         for (let sb of sbArray) {
             let ele: HTMLFormElement = (select('#' + sb) as HTMLFormElement);
+            if (!ele) {
+                continue;
+            }
             if (sb === 'asp_core' || sb === 'asp_mvc') {
                 ele['href'] = sb === 'asp_core' ? 'https://ej2.syncfusion.com/aspnetcore/' : 'https://ej2.syncfusion.com/aspnetmvc/';
             }
@@ -752,12 +773,11 @@ export class SBController {
     onPrevButtonClick(): void {
         this.prevControl = this.currentControl;
         let currentIndex: number = this.pathRoutes.indexOf(this.getHash());
-        if ((currentIndex) <= 1) {
-        }
         let prevList: string = this.pathRoutes[currentIndex - 1];
         if (currentIndex !== 0 && currentIndex !== -1) {
             window.isInteractedList = false;
-            this.router.navigateByUrl(prevList);
+            const theme: string = location.hash.split('/')[1] || 'fluent2';
+            this.router.navigateByUrl(prevList.replace(':theme', theme));
         }
         setTimeout(function(){
             select('li.e-list-item.e-level-1.e-active').scrollIntoView({block:"nearest"});
@@ -771,7 +791,8 @@ export class SBController {
         let nextList: string = this.pathRoutes[currentIndex + 1];
         if (currentIndex !== (this.pathRoutes.length - 1) && currentIndex !== -1) {
             window.isInteractedList = false;
-            this.router.navigateByUrl(nextList);
+            const theme: string = location.hash.split('/')[1] || 'fluent2';
+            this.router.navigateByUrl(nextList.replace(':theme', theme));
         }
         setTimeout(function(){
             select('li.e-list-item.e-level-1.e-active').scrollIntoView({block:"nearest"});
@@ -888,7 +909,8 @@ export class SBController {
     }
 
     setThemeItemActive(theme: string) {
-        if (!document.body.classList.contains(theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5.3') : theme)) {
+        const themeClass: string = theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5.3') : theme;
+        if (!document.body.classList.contains(themeClass)) {
             this.isContentLoaded = false;
             this.hideShowSBLoader();
         }
@@ -904,7 +926,18 @@ export class SBController {
             select('#'+theme.replace('-dark','')).classList.add('active');
          }
         this.themeDropDown.value = theme.replace('-dark', '');
-        document.body.classList.add(theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5.3') : theme);
+        const themeClasses: string[] = [
+            'material3', 'material3-dark', 'bootstrap5', 'bootstrap5.3', 'bootstrap5-dark', 'bootstrap5.3-dark',
+            'fluent2', 'fluent2-dark', 'fluent2-highcontrast', 'tailwind', 'tailwind-dark',
+            'highcontrast'
+        ];
+        for (const existingTheme of themeClasses) {
+            document.body.classList.remove(existingTheme);
+        }
+        document.body.classList.add(themeClass);
+        if (theme === 'fluent2-highcontrast' || theme === 'highcontrast') {
+            document.body.classList.add('highcontrast');
+        }
     }
 
     setMouseOrTouch(str: string, reload?: boolean): void {
@@ -1163,8 +1196,10 @@ export class SBController {
     }
 
     createOpenNewButton(): void {
-        (select('#openNew') as HTMLFormElement)['href'] =
-            location.href.split('#')[0] + this.router.url.split('/').splice(2).join('/');
+        const openNew: HTMLAnchorElement = select('#openNew') as HTMLAnchorElement;
+        if (openNew) {
+            openNew.href = location.href.split('#')[0] + location.hash;
+        }
     }
 
     plunker(results: string): void {
@@ -1234,23 +1269,48 @@ function loadTheme(theme: string): void {
     theme = theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5.3') : theme;
     selectedTheme = theme;
     let isMobile: boolean = window.matchMedia('(max-width:550px)').matches;
+    const darkThemeSwitch: HTMLElement = document.getElementById('sb-dark-theme');
+    const mobileSwitch: HTMLElement = document.getElementById('mobiledarkswitch');
+    const darkSpan: HTMLElement = document.getElementById('sb-dark-span');
+    const darkIcon: HTMLElement = document.getElementById('dark-icon');
+    const lightIcon: HTMLElement = document.getElementById('light-icon');
     if (darkIgnore.indexOf(theme) !== -1) {
-        if(document.getElementById('sb-dark-theme')){
-        document.getElementById('sb-dark-theme').style.display = "none";
-    }
-        const mobileSwitch: HTMLElement = document.getElementById('mobiledarkswitch');
+        if (darkThemeSwitch) {
+            darkThemeSwitch.style.display = "none";
+        }
         if (mobileSwitch) {
-            mobileSwitch.style.display = 'none';
+            mobileSwitch.style.display = "none";
+        }
+    } else {
+        if (darkThemeSwitch) {
+            darkThemeSwitch.style.display = "";
+        }
+        if (mobileSwitch) {
+            mobileSwitch.style.display = "";
         }
     }
     if(!isMobile){
         if (!theme.includes('-dark')) {
-            document.getElementById('sb-dark-span').innerHTML = "DARK";
-            document.getElementById('dark-icon').style.display = 'inline-block';    
+            if (darkSpan) {
+                darkSpan.innerHTML = "DARK";
+            }
+            if (darkIcon) {
+                darkIcon.style.display = 'inline-block';
+            }
+            if (lightIcon) {
+                lightIcon.style.display = 'none';
+            }
         }
         else {
-            document.getElementById('sb-dark-span').innerHTML = "LIGHT";
-            document.getElementById('light-icon').style.display = 'inline-block';
+            if (darkSpan) {
+                darkSpan.innerHTML = "LIGHT";
+            }
+            if (darkIcon) {
+                darkIcon.style.display = 'none';
+            }
+            if (lightIcon) {
+                lightIcon.style.display = 'inline-block';
+            }
         }
     } 
     const ajax: Ajax = new Ajax('./styles/' + theme + '.css', 'GET', true);

@@ -371,7 +371,7 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.36);
   border-radius: 4px;
   padding-top: 23px;
-  width: 175px;
+  width: 195px;
   z-index: 1001;
 }
 
@@ -381,7 +381,7 @@
 }
 
 .sb-theme-select {
-  padding-left: 12px;
+  padding-left: 5px;
   vertical-align: middle;
   font-size: 24px;
   color: #ffffff;
@@ -824,7 +824,7 @@
 }
 
 .highcontrast .sb-left-pane .e-treeview .e-list-item.e-hover>.e-fullrow {
-  background-color: #ffd939;
+  background-color: #1aebff;
 }
 
 .highcontrast .sb-control-navigation .e-treeview .e-list-item.e-hover>.e-text-content .e-list-text,
@@ -885,7 +885,7 @@
 }
 
 .highcontrast .sb-content-tab>.e-tab>.e-tab-header>.e-items.e-toolbar-items>.e-indicator {
-  background: #ffd939;
+  background: #1aebff;
 }
 
 .sb-content-tab>.e-tab>.e-tab-header>.e-items.e-toolbar-items>.e-toolbar-item.e-active>.e-tab-wrap>.e-ripple-element {
@@ -899,7 +899,7 @@
 
 .highcontrast .sb-content-tab>.e-tab>.e-tab-header>.e-items.e-toolbar-items>.e-toolbar-item.e-active>.e-tab-wrap>.e-text-wrap>.e-tab-text,
 .highcontrast .sb-content-tab>.e-tab>.e-tab-header>.e-items.e-toolbar-items>.e-toolbar-item>.e-tab-wrap>.e-text-wrap>.e-tab-text:hover {
-  color: #ffd939;
+  color: #1aebff;
 }
 
 .sb-content-tab>.e-tab>.e-tab-header>.e-items.e-toolbar-items>.e-toolbar-item>.e-tab-wrap>.e-text-wrap>.e-tab-text {
@@ -974,8 +974,8 @@
 }
 
 .highcontrast .sb-control-navigation .e-treeview .e-list-item.e-active>.e-fullrow {
-  background-color: #ffd939;
-  border-color: #ffd939;
+  background-color: #1aebff;
+  border-color: #1aebff;
 }
 
 .sb-control-navigation .e-treeview .e-list-item.e-active>.e-text-content .e-list-text {
@@ -1397,6 +1397,11 @@ propertye pane
   display: none;
 }
 
+#mobile-footer {
+  display: none !important;
+  pointer-events: none;
+}
+
 @media(max-width: 640px) {
   .sb-header-text-left {
     display: none;
@@ -1665,7 +1670,7 @@ propertye pane
   }
 
   .highcontrast .sb-mobilefooter>.e-btn.e-flat:hover {
-    color: #ffd939;
+    color: #1aebff;
   }
 
   .sb-mobilefooter>.e-btn.e-disabled:hover {
@@ -1678,6 +1683,11 @@ propertye pane
     font-size: 15px;
     display: inline-block;
     z-index: 20;
+  }
+
+  #mobile-footer {
+    display: inline-block !important;
+    pointer-events: auto;
   }
 
   .sb-mobilefooter>button:focus {
@@ -1928,10 +1938,6 @@ body.highcontrast,
   background-color: #000000
 }
 
-.highcontrast #controlList li.e-list-item {
-  line-height: 45px;
-}
-
 .highcontrast a,
 .highcontrast a:hover {
   color: #1783FF;
@@ -1958,11 +1964,11 @@ body.highcontrast,
 .highcontrast .sb-switch-popup li:first-child,
 .highcontrast .sb-left-pane .e-listview .e-list-group-item,
 .highcontrast .sb-theme-popup li.active .sb-theme-select {
-  color: #ffd939;
+  color: #1aebff;
 }
 
 .highcontrast .sb-left-pane .e-listview .e-list-item.e-active {
-  background: #ffd939;
+  background: #1aebff;
   color: #000000;
 }
 
@@ -2014,7 +2020,7 @@ body.highcontrast,
 .highcontrast .sb-theme-popup li:hover,
 .highcontrast .sb-search-result .e-list-item:hover,
 .highcontrast .sb-left-pane .e-listview .e-list-item:hover {
-  background-color: #685708;
+  background-color: #1aebff;
 }
 
 .highcontrast .sb-search-btn:hover,
@@ -2033,7 +2039,7 @@ body.highcontrast,
 }
 
 .highcontrast .setting-responsive .sb-responsive-items.active {
-  background: #ffd939;
+  background: #1aebff;
   color: #000000;
 }
 
@@ -2242,6 +2248,320 @@ body[class*="-dark"] .sb-header-splitter,
 body[class*="-dark"] .sb-toolbar-splitter { border-left-color: var(--sb-border); }
 body[class*="-dark"] .sb-wcag-table th,
 body[class*="-dark"] .sb-wcag-table td { border-color: var(--sb-border); }
+
+/* Fluent 2 High Contrast shell */
+body.fluent2-highcontrast,
+body.fluent2-highcontrast .sample-browser,
+body.fluent2-highcontrast .sb-header,
+body.fluent2-highcontrast .sb-left-pane,
+body.fluent2-highcontrast .sb-right-pane,
+body.fluent2-highcontrast .sb-footer,
+body.fluent2-highcontrast .sb-content-section,
+body.fluent2-highcontrast .sb-content-tab,
+body.fluent2-highcontrast .sb-content-tab-header,
+body.fluent2-highcontrast .sb-sample-content-area,
+body.fluent2-highcontrast .sb-mobilefooter,
+body.fluent2-highcontrast .sb-source-section .e-tab .e-header {
+  background: #000000;
+  color: #ffffff;
+}
+
+body.fluent2-highcontrast #sb-header-text,
+body.fluent2-highcontrast .sb-header-text-left,
+body.fluent2-highcontrast .sb-header-text-right,
+body.fluent2-highcontrast .sb-theme-text,
+body.fluent2-highcontrast .sb-sample-text,
+body.fluent2-highcontrast .sb-dark-btn,
+body.fluent2-highcontrast .sb-settings,
+body.fluent2-highcontrast .sb-lang-toggler,
+body.fluent2-highcontrast #sb-toggle-left,
+body.fluent2-highcontrast .sb-component-name,
+body.fluent2-highcontrast .sb-action-description,
+body.fluent2-highcontrast .description-section,
+body.fluent2-highcontrast .sb-bread-crumb,
+body.fluent2-highcontrast .sb-footer-copyright,
+body.fluent2-highcontrast .sample-navigation,
+body.fluent2-highcontrast .sample-navigation button,
+body.fluent2-highcontrast .sb-icon-Popout,
+body.fluent2-highcontrast .sb-source-section .e-tab-text {
+  color: #ffffff;
+}
+
+body.fluent2-highcontrast .sb-header,
+body.fluent2-highcontrast .sb-footer,
+body.fluent2-highcontrast .sb-content-section,
+body.fluent2-highcontrast .sb-content-tab-header,
+body.fluent2-highcontrast .sb-header-splitter,
+body.fluent2-highcontrast .sb-toolbar-splitter {
+  border-color: #ffffff;
+  box-shadow: none;
+}
+
+body.fluent2-highcontrast .sb-header-splitter,
+body.fluent2-highcontrast .sb-toolbar-splitter {
+  border-left-color: #ffffff;
+}
+
+body.fluent2-highcontrast a,
+body.fluent2-highcontrast .sb-footer-link,
+body.fluent2-highcontrast .sb-footer a,
+body.fluent2-highcontrast .sb-bread-crumb a {
+  color: #1aebff;
+}
+
+body.fluent2-highcontrast .sb-left-pane .e-listview,
+body.fluent2-highcontrast .sb-left-pane .e-listview .e-list-item,
+body.fluent2-highcontrast .sb-left-pane .e-treeview,
+body.fluent2-highcontrast .sb-left-pane .e-treeview .e-list-text {
+  background: transparent;
+  color: #ffffff;
+}
+
+body.fluent2-highcontrast .sb-left-pane,
+body.fluent2-highcontrast .sb-right-pane,
+body.fluent2-highcontrast .sb-content-section,
+body.fluent2-highcontrast .sb-sample-content-area {
+  scrollbar-width: thin;
+  scrollbar-color: #1aebff #000000;
+}
+
+body.fluent2-highcontrast .sb-left-pane::-webkit-scrollbar,
+body.fluent2-highcontrast .sb-right-pane::-webkit-scrollbar,
+body.fluent2-highcontrast .sb-content-section::-webkit-scrollbar,
+body.fluent2-highcontrast .sb-sample-content-area::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body.fluent2-highcontrast .sb-left-pane::-webkit-scrollbar-track,
+body.fluent2-highcontrast .sb-right-pane::-webkit-scrollbar-track,
+body.fluent2-highcontrast .sb-content-section::-webkit-scrollbar-track,
+body.fluent2-highcontrast .sb-sample-content-area::-webkit-scrollbar-track {
+  background: #000000;
+  border-left: 1px solid #ffffff;
+}
+
+body.fluent2-highcontrast .sb-left-pane::-webkit-scrollbar-thumb,
+body.fluent2-highcontrast .sb-right-pane::-webkit-scrollbar-thumb,
+body.fluent2-highcontrast .sb-content-section::-webkit-scrollbar-thumb,
+body.fluent2-highcontrast .sb-sample-content-area::-webkit-scrollbar-thumb {
+  background: #1aebff;
+  border: 1px solid #000000;
+}
+
+body.fluent2-highcontrast .sb-left-pane::-webkit-scrollbar-corner,
+body.fluent2-highcontrast .sb-right-pane::-webkit-scrollbar-corner {
+  background: #000000;
+}
+
+body.fluent2-highcontrast .sb-control-navigation,
+body.fluent2-highcontrast .sb-control-navigation .e-treeview {
+  width: 280px;
+  max-width: 280px;
+  overflow-x: hidden;
+}
+
+body.fluent2-highcontrast .sb-control-navigation .e-treeview .e-list-item {
+  width: 280px;
+  max-width: 280px;
+}
+
+body.fluent2-highcontrast .sb-control-navigation .e-treeview .e-list-item.e-active,
+body.fluent2-highcontrast .sb-control-navigation .e-treeview .e-list-item.e-hover {
+  width: 280px !important;
+  max-width: 280px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box;
+}
+
+body.fluent2-highcontrast .sb-control-navigation .e-listview,
+body.fluent2-highcontrast .sb-control-navigation .e-listview .e-list {
+  width: 280px;
+  max-width: 280px;
+  overflow-x: hidden;
+}
+
+body.fluent2-highcontrast .sb-control-navigation .e-listview .e-list-item,
+body.fluent2-highcontrast .sb-control-navigation .e-listview .e-list-item.e-active,
+body.fluent2-highcontrast .sb-control-navigation .e-listview .e-list-item.e-hover {
+  width: 280px !important;
+  max-width: 280px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+  box-sizing: border-box;
+}
+
+body.fluent2-highcontrast #controlList,
+body.fluent2-highcontrast #controlList .e-list,
+body.fluent2-highcontrast #controlList .e-list-item,
+body.fluent2-highcontrast #controlList .e-list-item.e-active,
+body.fluent2-highcontrast #controlList .e-list-item.e-hover {
+  width: 280px !important;
+  max-width: 280px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box;
+}
+
+body.fluent2-highcontrast #controlList .e-list-item.e-active,
+body.fluent2-highcontrast #controlList .e-list-item.e-hover {
+  background: #1aebff !important;
+  color: #000000 !important;
+}
+
+body.fluent2-highcontrast .sb-control-navigation .e-treeview .e-fullrow,
+body.fluent2-highcontrast .sb-control-navigation .e-treeview .e-text-content {
+  left: 0;
+  width: 280px;
+  max-width: 280px;
+  box-sizing: border-box;
+}
+
+body.fluent2-highcontrast .sb-control-navigation .e-treeview .e-text-content {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+body.fluent2-highcontrast .sb-left-pane .e-listview .e-list-group-item,
+body.fluent2-highcontrast .sb-left-pane .e-listview .e-list-group-item .e-list-text {
+  color: #ffffff;
+  background: #000000;
+}
+
+body.fluent2-highcontrast .sb-left-pane .e-listview .e-list-item.e-hover,
+body.fluent2-highcontrast .sb-left-pane .e-listview .e-list-item.e-active,
+body.fluent2-highcontrast .sb-left-pane .e-treeview .e-list-item.e-hover > .e-fullrow,
+body.fluent2-highcontrast .sb-left-pane .e-treeview .e-list-item.e-active > .e-fullrow {
+  background: #1aebff;
+  color: #000000;
+}
+
+body.fluent2-highcontrast .sb-left-pane .e-listview .e-list-item.e-active {
+  background: #1aebff;
+  color: #000000;
+}
+
+body.fluent2-highcontrast .sb-left-pane .e-listview .e-list-item.e-active .e-list-text,
+body.fluent2-highcontrast .sb-left-pane .e-treeview .e-list-item.e-active .e-list-text {
+  color: #000000;
+}
+
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header .e-tab-text,
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header .e-tab-icon,
+body.fluent2-highcontrast .sb-source-section .e-tab-text {
+  color: #ffffff;
+}
+
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header .e-toolbar-item.e-active .e-tab-text,
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header .e-toolbar-item.e-active .e-tab-icon {
+  color: #1aebff;
+}
+
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header .e-indicator {
+  background: #1aebff;
+}
+
+body.fluent2-highcontrast .sb-theme-popup,
+body.fluent2-highcontrast .sb-switch-popup,
+body.fluent2-highcontrast .sb-setting-popup,
+body.fluent2-highcontrast .sb-search-result,
+body.fluent2-highcontrast #search-input-wrapper,
+body.fluent2-highcontrast #search-input-wrapper input {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+body.fluent2-highcontrast .sb-theme-popup li:hover,
+body.fluent2-highcontrast .sb-switch-popup li:hover,
+body.fluent2-highcontrast .sb-setting-popup li:hover,
+body.fluent2-highcontrast .sb-search-result .e-list-item:hover,
+body.fluent2-highcontrast .theme-wrapper:hover,
+body.fluent2-highcontrast .theme-wrapper.active,
+body.fluent2-highcontrast .sb-search-btn:hover,
+body.fluent2-highcontrast .sb-search-btn.active,
+body.fluent2-highcontrast .sb-setting-btn:hover,
+body.fluent2-highcontrast .sb-setting-btn.active {
+  background: #1aebff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* Fluent 2 High Contrast toolbar text and alignment */
+body.fluent2-highcontrast .sb-wcag-link,
+body.fluent2-highcontrast .sb-plnr-section,
+body.fluent2-highcontrast .sb-plnr-section .sb-plnkr-text,
+body.fluent2-highcontrast .sb-desktop-setting,
+body.fluent2-highcontrast .sb-open-new-wrapper,
+body.fluent2-highcontrast .sb-open-new-wrapper a {
+  color: #1aebff;
+}
+
+body.fluent2-highcontrast .sb-wcag-link:hover,
+body.fluent2-highcontrast .sb-plnr-section:hover,
+body.fluent2-highcontrast .sb-open-new-wrapper a:hover {
+  text-decoration: underline;
+}
+
+body.fluent2-highcontrast .sb-content-toolbar {
+  position: static;
+  height: 48px;
+  margin-left: auto;
+  align-items: center;
+  top: 0;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+body.fluent2-highcontrast .sb-content-tab-header,
+body.fluent2-highcontrast .sb-content-section .sb-content-tab-header {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header > .e-items {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+
+body.fluent2-highcontrast .sb-desktop-setting,
+body.fluent2-highcontrast .sb-wcag-link,
+body.fluent2-highcontrast .sb-plnr-section,
+body.fluent2-highcontrast .sb-open-new-wrapper,
+body.fluent2-highcontrast .sample-navigation {
+  height: 48px;
+  line-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+body.fluent2-highcontrast .sb-wcag-link,
+body.fluent2-highcontrast .sb-plnr-section {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header .e-toolbar-item > .e-tab-wrap > .e-text-wrap > .e-tab-text,
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header .e-toolbar-item > .e-tab-wrap > .e-text-wrap > .e-tab-text:hover {
+  color: #ffffff;
+  line-height: 48px;
+  vertical-align: middle;
+}
+
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header .e-toolbar-item.e-active > .e-tab-wrap > .e-text-wrap > .e-tab-text {
+  color: #1aebff;
+}
+
+body.fluent2-highcontrast .sb-content-tab > .e-tab > .e-tab-header .e-indicator {
+  background: #1aebff;
+  height: 3px;
+}
 body[class*="-dark"] .sb-wcag-link,
 body[class*="-dark"] .sb-plnr-section { color: var(--sb-link) !important; }
 
